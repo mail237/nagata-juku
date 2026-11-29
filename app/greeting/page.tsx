@@ -109,7 +109,7 @@ export default function GreetingPage() {
                     <div className="overflow-hidden rounded-[1.15rem] bg-[#E5F4F7] shadow-[0_12px_40px_rgba(28,74,82,0.12)] ring-1 ring-[#1C4A52]/[0.06]">
                       <Image
                         src="/images/principal-seminar.jpg?v=no-text-2026"
-                        alt="学習塾向けセミナーで講師を務める様子（実際の写真）"
+                        alt="学習塾向けセミナーで講師を務める様子"
                         width={418}
                         height={462}
                         className="h-auto w-full object-contain"
