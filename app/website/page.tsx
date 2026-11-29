@@ -3,7 +3,6 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import PageHeader from '@/components/PageHeader';
 import FadeInSection from '@/components/ui/FadeInSection';
-import Link from 'next/link';
 
 export const metadata: Metadata = {
   title: '個人学習塾のホームページ制作',
@@ -46,11 +45,6 @@ export default function WebsitePage() {
                 <p className="text-center font-bold mt-4">以上</p>
               </div>
 
-              <p className="mt-10 text-[15px] text-[#393939] leading-loose">
-                電話でもフォームでも、まずは今の状況をお聞かせください。お電話は072-940-7683までお願い致します。フォームは
-                <Link href="/contact" className="text-[#45B1C7] hover:underline">お問合せフォーム</Link>
-                からお送りください。その際、お問合せ内容では「その他」をお選びいただき、ご相談欄に「ホームページ制作の件」とご記入ください。
-              </p>
             </FadeInSection>
           </div>
         </section>
