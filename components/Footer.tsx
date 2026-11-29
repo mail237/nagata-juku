@@ -143,6 +143,12 @@ export default function Footer() {
           <p className="text-xs text-gray-500">
             © {new Date().getFullYear()} 永田塾 All Rights Reserved.
           </p>
+          <Link
+            href="/website"
+            className="text-xs text-gray-500 hover:text-white transition-colors"
+          >
+            ホームページ制作：合同会社N-lab
+          </Link>
           <p className="text-xs text-gray-500">
             {SCHOOL.access}
           </p>
