@@ -6,17 +6,30 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { SCHOOL } from '@/lib/constants';
 
 type FormData = {
+  inquiry: string;
   name: string;
-  furigana: string;
-  email: string;
-  phone: string;
+  school: string;
   grade: string;
   subjects: string[];
-  inquiry: string;
+  email: string;
+  referral: string[];
+  phone: string;
+  postalCode: string;
+  address: string;
   message: string;
 };
 
+const inquiryOptions = [
+  '体験会申し込み',
+  '個別相談申し込み',
+  '入会申し込み',
+  'その他',
+];
+
 const gradeOptions = [
+  '年長',
+  '年中',
+  '年少',
   '小学1年生',
   '小学2年生',
   '小学3年生',
@@ -29,17 +42,11 @@ const gradeOptions = [
   '高校1年生',
   '高校2年生',
   '高校3年生',
-  'その他',
 ];
 
 const subjectOptions = ['数学', '算数', '英語', '国語', '理科', '社会', 'プログラミング'];
 
-const inquiryOptions = [
-  '無料体験授業の申込み',
-  '料金・コースについて',
-  '授業内容について',
-  'その他のご質問',
-];
+const referralOptions = ['インターネット', 'google検索', 'twitter', 'Facebook', '紹介', 'チラシ', 'その他'];
 
 export default function ContactForm() {
   const [submitted, setSubmitted] = useState(false);
@@ -136,127 +143,7 @@ export default function ContactForm() {
             ) : null}
 
             <div className="flex flex-col gap-5">
-              {/* お名前 */}
-              <div className="grid sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-bold text-[#393939] mb-1.5">
-                    お名前
-                    <span className="text-[#45B1C7] ml-1">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="山田 太郎"
-                    className={inputClass(!!errors.name)}
-                    {...register('name', { required: 'お名前を入力してください' })}
-                  />
-                  {errors.name && (
-                    <p className="text-xs text-red-500 mt-1">{errors.name.message}</p>
-                  )}
-                </div>
-                <div>
-                  <label className="block text-xs font-bold text-[#393939] mb-1.5">
-                    ふりがな
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="やまだ たろう"
-                    className={inputClass(!!errors.furigana)}
-                    {...register('furigana')}
-                  />
-                </div>
-              </div>
-
-              {/* メール・電話 */}
-              <div className="grid sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-bold text-[#393939] mb-1.5">
-                    メールアドレス
-                    <span className="text-[#45B1C7] ml-1">*</span>
-                  </label>
-                  <input
-                    type="email"
-                    placeholder="example@mail.com"
-                    className={inputClass(!!errors.email)}
-                    {...register('email', {
-                      required: 'メールアドレスを入力してください',
-                      pattern: {
-                        value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-                        message: '正しいメールアドレスを入力してください',
-                      },
-                    })}
-                  />
-                  {errors.email && (
-                    <p className="text-xs text-red-500 mt-1">{errors.email.message}</p>
-                  )}
-                </div>
-                <div>
-                  <label className="block text-xs font-bold text-[#393939] mb-1.5">
-                    電話番号
-                    <span className="text-[#45B1C7] ml-1">*</span>
-                  </label>
-                  <input
-                    type="tel"
-                    placeholder="090-0000-0000"
-                    className={inputClass(!!errors.phone)}
-                    {...register('phone', {
-                      required: '電話番号を入力してください',
-                      pattern: {
-                        value: /^[0-9\-+()\s]+$/,
-                        message: '正しい電話番号を入力してください',
-                      },
-                    })}
-                  />
-                  {errors.phone && (
-                    <p className="text-xs text-red-500 mt-1">{errors.phone.message}</p>
-                  )}
-                </div>
-              </div>
-
-              {/* 学年 ＋ 希望科目（md以上は横並び） */}
-              <div className="grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-8 md:items-start">
-                <div className="md:col-span-4 lg:col-span-3">
-                  <label className="block text-xs font-bold text-[#393939] mb-1.5">
-                    学年
-                    <span className="text-[#45B1C7] ml-1">*</span>
-                  </label>
-                  <select
-                    className={`${inputClass(!!errors.grade)} appearance-none`}
-                    {...register('grade', { required: '学年を選択してください' })}
-                    defaultValue=""
-                  >
-                    <option value="" disabled>学年を選択してください</option>
-                    {gradeOptions.map((g) => (
-                      <option key={g} value={g}>{g}</option>
-                    ))}
-                  </select>
-                  {errors.grade && (
-                    <p className="text-xs text-red-500 mt-1">{errors.grade.message}</p>
-                  )}
-                </div>
-                <div className="md:col-span-8 lg:col-span-9 min-w-0">
-                  <label className="block text-xs font-bold text-[#393939] mb-2">
-                    ご希望の科目（複数選択可）
-                  </label>
-                  <div className="flex flex-wrap gap-2">
-                    {subjectOptions.map((subject) => (
-                      <label
-                        key={subject}
-                        className="flex items-center gap-2 px-4 py-2 border border-[#C7E5EB] rounded-full text-sm cursor-pointer hover:border-[#45B1C7] hover:bg-[#45B1C7]/5 transition-colors has-[:checked]:border-[#45B1C7] has-[:checked]:bg-[#45B1C7]/10 has-[:checked]:text-[#45B1C7]"
-                      >
-                        <input
-                          type="checkbox"
-                          value={subject}
-                          className="sr-only"
-                          {...register('subjects')}
-                        />
-                        <span>{subject}</span>
-                      </label>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              {/* お問合せ種別 */}
+              {/* お問合せ内容 */}
               <div>
                 <label className="block text-xs font-bold text-[#393939] mb-1.5">
                   お問合せ内容
@@ -277,14 +164,184 @@ export default function ContactForm() {
                 )}
               </div>
 
-              {/* メッセージ */}
+              {/* お子様のお名前 */}
               <div>
                 <label className="block text-xs font-bold text-[#393939] mb-1.5">
-                  ご質問・ご要望など
+                  お子様のお名前
+                  <span className="text-[#45B1C7] ml-1">*</span>
+                </label>
+                <input
+                  type="text"
+                  placeholder="山田 太郎"
+                  className={inputClass(!!errors.name)}
+                  {...register('name', { required: 'お名前を入力してください' })}
+                />
+                {errors.name && (
+                  <p className="text-xs text-red-500 mt-1">{errors.name.message}</p>
+                )}
+              </div>
+
+              {/* 学校名・学年 */}
+              <div className="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-bold text-[#393939] mb-1.5">
+                    学校名
+                    <span className="text-[#45B1C7] ml-1">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    className={inputClass(!!errors.school)}
+                    {...register('school', { required: '学校名を入力してください' })}
+                  />
+                  {errors.school && (
+                    <p className="text-xs text-red-500 mt-1">{errors.school.message}</p>
+                  )}
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-[#393939] mb-1.5">
+                    学年
+                    <span className="text-[#45B1C7] ml-1">*</span>
+                  </label>
+                  <select
+                    className={`${inputClass(!!errors.grade)} appearance-none`}
+                    {...register('grade', { required: '学年を選択してください' })}
+                    defaultValue=""
+                  >
+                    <option value="" disabled>学年を選択してください</option>
+                    {gradeOptions.map((g) => (
+                      <option key={g} value={g}>{g}</option>
+                    ))}
+                  </select>
+                  {errors.grade && (
+                    <p className="text-xs text-red-500 mt-1">{errors.grade.message}</p>
+                  )}
+                </div>
+              </div>
+
+              {/* ご希望の科目 */}
+              <div>
+                <label className="block text-xs font-bold text-[#393939] mb-2">
+                  ご希望の科目（複数選択可）
+                </label>
+                <div className="flex flex-wrap gap-2">
+                  {subjectOptions.map((subject) => (
+                    <label
+                      key={subject}
+                      className="flex items-center gap-2 px-4 py-2 border border-[#C7E5EB] rounded-full text-sm cursor-pointer hover:border-[#45B1C7] hover:bg-[#45B1C7]/5 transition-colors has-[:checked]:border-[#45B1C7] has-[:checked]:bg-[#45B1C7]/10 has-[:checked]:text-[#45B1C7]"
+                    >
+                      <input
+                        type="checkbox"
+                        value={subject}
+                        className="sr-only"
+                        {...register('subjects')}
+                      />
+                      <span>{subject}</span>
+                    </label>
+                  ))}
+                </div>
+              </div>
+
+              {/* メールアドレス */}
+              <div>
+                <label className="block text-xs font-bold text-[#393939] mb-1.5">
+                  メールアドレス
+                  <span className="text-[#45B1C7] ml-1">*</span>
+                </label>
+                <input
+                  type="email"
+                  placeholder="example@mail.com"
+                  className={inputClass(!!errors.email)}
+                  {...register('email', {
+                    required: 'メールアドレスを入力してください',
+                    pattern: {
+                      value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                      message: '正しいメールアドレスを入力してください',
+                    },
+                  })}
+                />
+                {errors.email && (
+                  <p className="text-xs text-red-500 mt-1">{errors.email.message}</p>
+                )}
+              </div>
+
+              {/* このサイトをどこでお知りになりましたか？ */}
+              <div>
+                <label className="block text-xs font-bold text-[#393939] mb-2">
+                  このサイトをどこでお知りになりましたか？
+                </label>
+                <div className="flex flex-wrap gap-2">
+                  {referralOptions.map((opt) => (
+                    <label
+                      key={opt}
+                      className="flex items-center gap-2 px-4 py-2 border border-[#C7E5EB] rounded-full text-sm cursor-pointer hover:border-[#45B1C7] hover:bg-[#45B1C7]/5 transition-colors has-[:checked]:border-[#45B1C7] has-[:checked]:bg-[#45B1C7]/10 has-[:checked]:text-[#45B1C7]"
+                    >
+                      <input
+                        type="checkbox"
+                        value={opt}
+                        className="sr-only"
+                        {...register('referral')}
+                      />
+                      <span>{opt}</span>
+                    </label>
+                  ))}
+                </div>
+              </div>
+
+              {/* お電話番号 */}
+              <div>
+                <label className="block text-xs font-bold text-[#393939] mb-1.5">
+                  お電話番号
+                  <span className="text-[#45B1C7] ml-1">*</span>
+                </label>
+                <input
+                  type="tel"
+                  placeholder="090-0000-0000"
+                  className={inputClass(!!errors.phone)}
+                  {...register('phone', {
+                    required: '電話番号を入力してください',
+                    pattern: {
+                      value: /^[0-9\-+()\s]+$/,
+                      message: '正しい電話番号を入力してください',
+                    },
+                  })}
+                />
+                {errors.phone && (
+                  <p className="text-xs text-red-500 mt-1">{errors.phone.message}</p>
+                )}
+              </div>
+
+              {/* 郵便番号・住所 */}
+              <div className="grid sm:grid-cols-3 gap-4">
+                <div>
+                  <label className="block text-xs font-bold text-[#393939] mb-1.5">
+                    郵便番号
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="581-0073"
+                    className={inputClass(false)}
+                    {...register('postalCode')}
+                  />
+                </div>
+                <div className="sm:col-span-2">
+                  <label className="block text-xs font-bold text-[#393939] mb-1.5">
+                    住所
+                  </label>
+                  <input
+                    type="text"
+                    className={inputClass(false)}
+                    {...register('address')}
+                  />
+                </div>
+              </div>
+
+              {/* ご相談 */}
+              <div>
+                <label className="block text-xs font-bold text-[#393939] mb-1.5">
+                  他にご相談があればご入力ください。
                 </label>
                 <textarea
                   rows={5}
-                  placeholder="ご自由にご記入ください（例：○○高校を目指しています。数学が特に苦手です。）"
                   className={`${inputClass(false)} resize-none`}
                   {...register('message')}
                 />

@@ -5,13 +5,16 @@ type Env = {
 };
 
 type Body = {
+  inquiry?: string;
   name?: string;
-  furigana?: string;
-  email?: string;
-  phone?: string;
+  school?: string;
   grade?: string;
   subjects?: string[];
-  inquiry?: string;
+  email?: string;
+  referral?: string[];
+  phone?: string;
+  postalCode?: string;
+  address?: string;
   message?: string;
 };
 
@@ -33,8 +36,27 @@ export const onRequestPost = async (context: {
     });
   }
 
-  const { name, email, phone, grade, inquiry, message, furigana, subjects } = body;
-  if (!name?.trim() || !email?.trim() || !phone?.trim() || !grade?.trim() || !inquiry?.trim()) {
+  const {
+    inquiry,
+    name,
+    school,
+    grade,
+    subjects,
+    email,
+    referral,
+    phone,
+    postalCode,
+    address,
+    message,
+  } = body;
+  if (
+    !inquiry?.trim() ||
+    !name?.trim() ||
+    !school?.trim() ||
+    !grade?.trim() ||
+    !email?.trim() ||
+    !phone?.trim()
+  ) {
     return new Response(JSON.stringify({ error: 'Missing required fields' }), {
       status: 400,
       headers: { 'Content-Type': 'application/json; charset=utf-8' },
@@ -53,14 +75,19 @@ export const onRequestPost = async (context: {
   }
 
   const text = [
+    `お問合せ内容: ${inquiry.trim()}`,
     `お名前: ${name.trim()}`,
-    furigana?.trim() ? `ふりがな: ${furigana.trim()}` : null,
-    `メール: ${email.trim()}`,
-    `電話: ${phone.trim()}`,
+    `学校名: ${school.trim()}`,
     `学年: ${grade.trim()}`,
     `ご希望の科目: ${Array.isArray(subjects) && subjects.length ? subjects.join('、') : '（未選択）'}`,
-    `お問合せ内容: ${inquiry.trim()}`,
-    message?.trim() ? `ご質問・ご要望:\n${message.trim()}` : null,
+    `メール: ${email.trim()}`,
+    Array.isArray(referral) && referral.length
+      ? `このサイトをどこで知ったか: ${referral.join('、')}`
+      : null,
+    `電話: ${phone.trim()}`,
+    postalCode?.trim() ? `郵便番号: ${postalCode.trim()}` : null,
+    address?.trim() ? `住所: ${address.trim()}` : null,
+    message?.trim() ? `ご相談:\n${message.trim()}` : null,
   ]
     .filter(Boolean)
     .join('\n');
@@ -94,4 +121,3 @@ export const onRequestPost = async (context: {
     headers: { 'Content-Type': 'application/json; charset=utf-8' },
   });
 };
-
