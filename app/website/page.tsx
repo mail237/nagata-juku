@@ -3,6 +3,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import PageHeader from '@/components/PageHeader';
 import FadeInSection from '@/components/ui/FadeInSection';
+import Image from 'next/image';
 
 export const metadata: Metadata = {
   title: '個人学習塾のホームページ制作',
@@ -30,6 +31,17 @@ export default function WebsitePage() {
                 <p>
                   公開したあとはサーバーとドメインの管理もこちらで行います。文面や写真の差し替えなどの軽い修正と、季節講習の案内の差し替えも、月額の範囲で対応します。
                 </p>
+              </div>
+
+              <div className="mt-10 overflow-hidden rounded-2xl border border-[#C7E5EB]/60">
+                <Image
+                  src="/images/website-web.jpg"
+                  alt="ホームページ制作のイメージ"
+                  width={1920}
+                  height={1280}
+                  className="h-auto w-full object-cover"
+                  sizes="(min-width: 768px) 768px, 100vw"
+                />
               </div>
 
               <div className="mt-10 border border-[#C7E5EB]/60 bg-[#F2F9FA] rounded-2xl p-6 md:p-8 text-sm text-[#393939] leading-loose">
