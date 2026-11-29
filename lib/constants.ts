@@ -72,7 +72,7 @@ export const COMMITMENT_STRIP_ITEMS = [
   { headline: '映像授業', sub: '自分のペースで進めます' },
   { headline: '補足説明', sub: '分からないところは塾長が説明します' },
   { headline: '反復で基礎定着', sub: '飽きずに何度もくり返せます' },
-  { headline: '通いホーダイ・定額', sub: '複数科目でも月謝は変わりません' },
+  { headline: '通いホーダイ・定額', sub: '何回通っても月謝は変わりません' },
 ] as const;
 
 export const MARQUEE_ITEMS = [
