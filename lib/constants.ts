@@ -60,6 +60,7 @@ export const HEADER_NAV_LINKS = [
 ] as const;
 
 export const FOOTER_LINKS = [
+  { href: '/programming', label: 'プログラミングコース' },
   { href: '/flow', label: 'ご入塾までの流れ' },
   { href: '/case', label: '実績紹介' },
   { href: '/faq', label: 'よくある質問' },

@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import HeroSection from '@/components/sections/HeroSection';
@@ -15,6 +16,27 @@ import TestimonialsSection from '@/components/sections/TestimonialsSection';
 import FAQSection from '@/components/sections/FAQSection';
 import ContactCTASection from '@/components/sections/ContactCTASection';
 import HomePlayfulness from '@/components/home/HomePlayfulness';
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: '/',
+  },
+  openGraph: {
+    type: 'website',
+    locale: 'ja_JP',
+    siteName: '永田塾',
+    title: '永田塾｜大阪・八尾市の個別指導塾',
+    description:
+      '永田塾（大阪・八尾市の個別指導塾）。塾長が全生徒を直接指導します。通いホーダイ・定額制、無料体験受付中。',
+    url: 'https://nagata-juku.net/',
+    images: [
+      {
+        url: '/images/hero-banner-megaphone.jpg',
+        alt: '永田塾 机に向かって勉強する生徒',
+      },
+    ],
+  },
+};
 
 /**
  * トップページの縦順（保護者の検討フロー）

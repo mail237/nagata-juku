@@ -10,6 +10,7 @@ const fontVars = {
 } as CSSProperties;
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://nagata-juku.net'),
   title: {
     default: '永田塾｜大阪・八尾市の個別指導塾',
     template: '%s｜永田塾',
@@ -24,6 +25,12 @@ export const metadata: Metadata = {
     title: '永田塾｜大阪・八尾市の個別指導塾',
     description:
       '永田塾（大阪・八尾市の個別指導塾）。塾長が全生徒を直接指導します。通いホーダイ・定額制、無料体験受付中。',
+    images: [
+      {
+        url: '/images/hero-banner-megaphone.jpg',
+        alt: '永田塾 机に向かって勉強する生徒',
+      },
+    ],
   },
   robots: {
     index: true,
@@ -40,6 +47,33 @@ export const metadata: Metadata = {
     apple: '/apple-icon.png',
   },
   manifest: '/site.webmanifest',
+};
+
+/** 検索エンジン向けの塾情報（構造化データ） */
+const localBusinessJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': ['LocalBusiness', 'EducationalOrganization'],
+  name: '永田塾',
+  url: 'https://nagata-juku.net/',
+  telephone: '072-940-7683',
+  email: 'mail@nagata-juku.net',
+  description:
+    '大阪・八尾市の個別指導塾。塾長が全生徒を直接指導します。通いホーダイ・定額制、無料体験受付中。',
+  address: {
+    '@type': 'PostalAddress',
+    postalCode: '581-0071',
+    addressCountry: 'JP',
+    addressRegion: '大阪府',
+    addressLocality: '八尾市',
+    streetAddress: '北久宝寺1-4-80',
+  },
+  openingHoursSpecification: {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+    opens: '15:00',
+    closes: '22:00',
+  },
+  sameAs: ['https://www.instagram.com/nagatajuku.yao/'],
 };
 
 export default function RootLayout({
@@ -60,6 +94,10 @@ export default function RootLayout({
       <body className="bg-white font-sans text-[#393939] antialiased">
         {children}
         <LineFloatingButton />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
+        />
       </body>
     </html>
   );
