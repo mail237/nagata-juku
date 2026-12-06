@@ -37,7 +37,7 @@ export default function ServicePage() {
                 料金
               </h1>
               <p className="text-[#555555] text-base max-w-xl leading-relaxed">
-                週に何回通っても、料金は変わりません。
+                週にどれだけ通っても、料金は変わりません。
               </p>
             </FadeInSection>
           </div>
