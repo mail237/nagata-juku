@@ -50,11 +50,11 @@ export default function SolutionSection() {
           <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-black text-[#1C4A52] leading-snug [overflow-wrap:normal] [word-break:keep-all]">
             <span className="block sm:inline">つまずく原因は、難問ではなく</span>
             <span className="block sm:inline">
-              <span className="text-[#45B1C7]">基礎の抜け</span>
+              <span className="inline-block">「<span className="text-[#45B1C7]">基礎の抜け</span>」</span>
             </span>
           </h2>
           <p className="mt-4 text-sm text-[#555555] max-w-lg mx-auto leading-relaxed">
-            今の単元がわからない子は、たいてい前の学年でつまずいています。永田塾では、抜けている学年の分からやり直します。家でも毎日机に向かう習慣をつけます。
+            今の単元がわからない子は、たいてい前の学年でつまずいています。永田塾では、抜けている学年までさかのぼってやり直します。家でも毎日机に向かう習慣をつけます。
           </p>
         </FadeInSection>
 
