@@ -120,15 +120,13 @@ export default function VacancyProgrammingSection({ compact, hideVacancy }: Prop
                 </p>
                 <div className="rounded-xl bg-[#F2F9FA] border border-[#C7E5EB]/70 p-4 sm:p-5 space-y-2 text-xs sm:text-sm text-[#1C4A52]">
                   <p>
-                    日時：12月2日（水）17:00から<br />
-                    {'　　　'}12月9日（水）17:00から<br />
-                    {'　　　'}12月16日（水）17:00から
+                    日時：ご希望の日程をご相談ください（水曜17:00から実施予定）
                   </p>
                   <p>
                     対象：小・中学生（ご相談により前後も可）
                   </p>
                   <p>
-                    お申込み：お電話かお問合せフォームからお願いします。お席に限りがありますので、お早めにお申込みください。
+                    お申込み：お電話かお問合せフォームからお願いします。
                   </p>
                 </div>
                 <div className="pt-1">

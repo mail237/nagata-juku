@@ -54,7 +54,7 @@ export default function SolutionSection() {
             </span>
           </h2>
           <p className="mt-4 text-sm text-[#555555] max-w-lg mx-auto leading-relaxed">
-            今の単元がわからない子は、たいてい前の学年でつまずいています。永田塾では、抜けている学年までさかのぼってやり直します。家でも毎日机に向かう習慣をつけます。
+            今の単元がわからない子は、たいてい前の学年でつまずいています。永田塾では、難しい問題の前に、抜けている学年までさかのぼってやり直し、毎日の習慣で定着させていきます。
           </p>
         </FadeInSection>
 
