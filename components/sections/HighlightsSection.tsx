@@ -7,7 +7,7 @@ import PlayfulCtaLink from '@/components/home/PlayfulCtaLink';
 
 const highlights = [
   '志望校に合わせた受験指導をします',
-  '学校の進度に合わせた定期テスト対策をします',
+  '定期テスト対策は、学校の進度に沿って進めます',
   'つまずいたところから遡って学べます',
   '通える曜日・時間を選べます',
   '苦手な科目も、得意な科目も指導します',
@@ -73,7 +73,7 @@ export default function HighlightsSection() {
               <div className="space-y-3 text-sm text-[#393939] leading-loose mb-5">
                 <p>大阪・八尾市の個別指導塾、永田塾です。</p>
                 <p>
-                  勉強のやり方から教え、くり返し解く中で力をつけていきます。
+                  勉強のやり方から教えます。くり返し問題を解いて、力をつけます。
                 </p>
                 <p>ご相談は、お電話でもお問合せフォームでも受け付けています。</p>
               </div>
