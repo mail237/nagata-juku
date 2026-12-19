@@ -14,7 +14,7 @@ export default function HabitConceptSection() {
             基礎 × 習慣
           </h2>
           <p className="mt-5 text-sm md:text-base text-[#393939] leading-[1.9] max-w-2xl mx-auto">
-            <span className="block">塾で基礎を固めても、家でも続けないと定着はしません。</span>
+            <span className="block">塾で基礎を固めても、家で続けないと身につきません。</span>
             <span className="block mt-1">永田塾では、毎日机に向かう習慣をつけます。</span>
           </p>
           <p className="mt-4 text-sm md:text-base text-[#393939] leading-[1.9] max-w-2xl mx-auto">
